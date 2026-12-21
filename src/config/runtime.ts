@@ -1,4 +1,5 @@
 import {
+  ACTIVE_ENVIRONMENT_PROFILE,
   ENVIRONMENT,
   type YahaEnvironmentConfig,
 } from './environment';
@@ -99,9 +100,13 @@ export function getConfigStoreBaseUrl(): string {
  */
 export function getApiConfig(): YahaEnvironmentConfig {
   const runtimeConfig = getRuntimeConfig();
+  const defaultApiBaseUrl =
+    ACTIVE_ENVIRONMENT_PROFILE === 'production' && typeof window !== 'undefined'
+      ? window.location.origin
+      : ENVIRONMENT.apiBaseUrl;
 
   return {
-    apiBaseUrl: runtimeConfig.apiBaseUrl ?? ENVIRONMENT.apiBaseUrl,
+    apiBaseUrl: runtimeConfig.apiBaseUrl ?? defaultApiBaseUrl,
     messageStorePath: runtimeConfig.messageStorePath ?? ENVIRONMENT.messageStorePath,
     publishPath: runtimeConfig.publishPath ?? ENVIRONMENT.publishPath,
     publishTopicSetSuffix: runtimeConfig.publishTopicSetSuffix ?? ENVIRONMENT.publishTopicSetSuffix,
